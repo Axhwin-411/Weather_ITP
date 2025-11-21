@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌦️ Weather Pro - Advanced Weather Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light-theme">
+  <!-- Background Animation -->
+  <div class="background-animation"></div>
+  
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">🌦️ Weather Pro</h1>
+      <div class="header-controls">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+        <button class="favorites-btn" id="favoritesBtn" title="Favorites">⭐</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container main-content">
+    <!-- Search Section -->
+    <section class="search-section">
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Search city..." autocomplete="off" />
+        <button id="searchBtn" class="search-btn">🔍 Search</button>
+        <button id="locationBtn" class="location-btn" title="Use Current Location">📍</button>
+      </div>
+      <div class="search-suggestions" id="searchSuggestions"></div>
+      <div class="recent-searches" id="recentSearches"></div>
+    </section>
+
+    <!-- Current Weather Card -->
+    <section class="weather-card current-weather" id="currentWeather">
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Loading weather data...</p>
+      </div>
+    </section>
+
+    <!-- Weather Details Grid -->
+    <section class="weather-details-grid" id="weatherDetails">
+      <!-- Details will be populated by JavaScript -->
+    </section>
+
+    <!-- Hourly Forecast -->
+    <section class="forecast-section">
+      <h2 class="section-title">📊 Hourly Forecast</h2>
+      <div class="hourly-forecast" id="hourlyForecast"></div>
+    </section>
+
+    <!-- 7-Day Forecast -->
+    <section class="forecast-section">
+      <h2 class="section-title">📅 7-Day Forecast</h2>
+      <div class="daily-forecast" id="dailyForecast"></div>
+    </section>
+
+    <!-- Air Quality & UV Index -->
+    <section class="forecast-section">
+      <h2 class="section-title">🌍 Environmental Data</h2>
+      <div class="environmental-grid" id="environmentalData"></div>
+    </section>
+
+    <!-- Weather Comparison -->
+    <section class="forecast-section">
+      <h2 class="section-title">⚖️ Compare Cities</h2>
+      <div class="comparison-section">
+        <div class="comparison-inputs">
+          <input type="text" id="city1Input" placeholder="City 1" />
+          <input type="text" id="city2Input" placeholder="City 2" />
+          <button id="compareBtn" class="compare-btn">Compare</button>
+        </div>
+        <div class="comparison-results" id="comparisonResults"></div>
+      </div>
+    </section>
+
+    <!-- Activity Suggestions -->
+    <section class="forecast-section">
+      <h2 class="section-title">🎯 Activity Suggestions</h2>
+      <div class="activity-suggestions" id="activitySuggestions"></div>
+    </section>
+
+    <!-- Weather Map -->
+    <section class="forecast-section">
+      <h2 class="section-title">🗺️ Weather Map</h2>
+      <div class="weather-map" id="weatherMap">
+        <div style="text-align: center; padding: 40px; color: var(--text-secondary);">
+          <div style="font-size: 3rem; margin-bottom: 10px;">🗺️</div>
+          <p>Map will appear when you search for a location</p>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <!-- Favorites Modal -->
+  <div class="modal" id="favoritesModal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>⭐ Favorite Locations</h2>
+      <div class="favorites-list" id="favoritesList"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
